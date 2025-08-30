@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kabelo Sekole - IT Professional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-purple: #bd00ff;
+            --dark-bg: #0a0a10;
+            --darker-bg: #050508;
+            --text-color: #ffffff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(189, 0, 255, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 60%, rgba(0, 243, 255, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(10, 10, 16, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--neon-pink);
+            text-shadow: 0 0 8px var(--neon-pink);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 700px;
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(189, 0, 255, 0.5);
+        }
+        
+        .typing-text {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            min-height: 2.2rem;
+        }
+        
+        .typing-text span {
+            color: var(--neon-blue);
+            text-shadow: 0 0 8px var(--neon-blue);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            margin-right: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background: var(--neon-blue);
+            color: var(--darker-bg);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+        
+        .btn.pink {
+            color: var(--neon-pink);
+            border: 2px solid var(--neon-pink);
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+        }
+        
+        .btn.pink:hover {
+            background: var(--neon-pink);
+            color: var(--darker-bg);
+            box-shadow: 0 0 20px var(--neon-pink);
+        }
+        
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-align: center;
+            color: var(--neon-purple);
+            text-shadow: 0 0 15px rgba(189, 0, 255, 0.5);
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--neon-blue);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .info-list {
+            list-style: none;
+        }
+        
+        .info-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-list li strong {
+            min-width: 100px;
+            color: var(--neon-pink);
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+        
+        .skill-category h3 {
+            color: var(--neon-blue);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .skills-list {
+            list-style: none;
+        }
+        
+        .skills-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .skills-list li:before {
+            content: "▹";
+            color: var(--neon-pink);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: var(--neon-purple);
+            box-shadow: 0 0 10px var(--neon-purple);
+        }
+        
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            width: 50%;
+            padding: 0 40px;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(189, 0, 255, 0.2);
+            box-shadow: 0 0 15px rgba(189, 0, 255, 0.1);
+        }
+        
+        .timeline-content h3 {
+            color: var(--neon-pink);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content h4 {
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+        
+        .timeline-content ul {
+            padding-left: 20px;
+        }
+        
+        .timeline-content ul li {
+            margin-bottom: 8px;
+        }
+        
+        /* Education Section */
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .education-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 0, 255, 0.2);
+            box-shadow: 0 0 15px rgba(255, 0, 255, 0.1);
+        }
+        
+        .education-item h3 {
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+        }
+        
+        .education-item p {
+            color: var(--neon-pink);
+            margin-bottom: 15px;
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 243, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--neon-blue);
+            font-size: 1.2rem;
+            border: 1px solid var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-color);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--neon-purple);
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(189, 0, 255, 0.3);
+        }
+        
+        .social-link:hover {
+            background: var(--neon-purple);
+            color: var(--darker-bg);
+            box-shadow: 0 0 15px var(--neon-purple);
+            transform: translateY(-3px);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            margin-top: 50px;
+        }
+        
+        /* Neon Glow Effects */
+        .neon-glow {
+            text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px currentColor;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline:before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 60px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .typing-text {
+                font-size: 1.4rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Animation Keyframes */
+        @keyframes glow {
+            0% { text-shadow: 0 0 5px currentColor; }
+            50% { text-shadow: 0 0 20px currentColor, 0 0 30px currentColor; }
+            100% { text-shadow: 0 0 5px currentColor; }
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        .neon-glow {
+            animation: glow 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">K.Sekole</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>KABELO SEKOLE</h1>
+                <div class="typing-text">
+                    <span class="neon-glow" style="color: var(--neon-blue);">IT Professional & Software Developer</span>
+                </div>
+                <p>I am an IT professional with hands-on experience in system configuration, troubleshooting, and IT support. Passionate about optimizing IT systems to enhance organizational efficiency and reliability.</p>
+                <a href="#contact" class="btn">Get In Touch</a>
+                <a href="#skills" class="btn pink">View My Skills</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>IT Professional & Software Developer</h3>
+                    <p>I am an IT professional with hands-on experience in system configuration, troubleshooting, and IT support. Skilled in resolving real-time technical issues, managing hardware/software systems, and ensuring seamless operations for critical infrastructure.</p>
+                    <p>Passionate about optimizing IT systems to enhance organizational efficiency and reliability.</p>
+                    
+                    <ul class="info-list">
+                        <li><strong>Email:</strong> kabelosekole@gmail.com</li>
+                        <li><strong>Phone:</strong> (072)-1100-739</li>
+                        <li><strong>Address:</strong> 6937 Amos Mlangeni Str, Mohlakeng</li>
+                    </ul>
+                </div>
+                
+                <div class="about-skills">
+                    <h3>My Stack</h3>
+                    <div class="skills-list">
+                        <p>Software Development, Java, Agile, C#, HTML5, CSS, PHP, MySQL, Kotlin, WPF, DevOps</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Skills & Technologies</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>Technical Skills</h3>
+                    <ul class="skills-list">
+                        <li>System Configuration</li>
+                        <li>Troubleshooting</li>
+                        <li>IT Support</li>
+                        <li>Networking</li>
+                        <li>Operating Systems</li>
+                        <li>Cloud Technologies</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Development</h3>
+                    <ul class="skills-list">
+                        <li>Java</li>
+                        <li>C#</li>
+                        <li>HTML5/CSS</li>
+                        <li>PHP</li>
+                        <li>MySQL</li>
+                        <li>Kotlin</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <h3>Certifications</h3>
+                    <ul class="skills-list">
+                        <li>Information Technology (Support Services)</li>
+                        <li>Microsoft Certified: Azure Solutions Architect Expert</li>
+                        <li>National Senior Certificate</li>
+                        <li>Certificate in End User Computing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Technician - Sales Consultant</h3>
+                        <h4>Telkom/Motivity | May 2025–present</h4>
+                        <ul>
+                            <li>Provide technical support for Telkom products and services</li>
+                            <li>Install, configure, and troubleshoot network and connectivity issues</li>
+                            <li>Assist front-line agents with complex service and technical queries</li>
+                            <li>Handle and resolve escalated customer issues efficiently</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>Microsoft Cloud Intern</h3>
+                        <h4>NetCampus | February 2024 - December 2024</h4>
+                        <ul>
+                            <li>Attending structured training sessions on Microsoft Cloud technologies</li>
+                            <li>Gaining hands-on experience with Azure services, cloud computing, and enterprise solutions</li>
+                            <li>Preparing for and writing Microsoft certification exams (AZ-900, AZ-104)</li>
+                            <li>Engaging in practical labs and projects to apply cloud concepts in real-world scenarios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="education-grid">
+                <div class="education-item">
+                    <h3>Bachelor's Degree in IT Software Development</h3>
+                    <p>IIE Rosebank College | 2022 – 2024</p>
+                </div>
+                
+                <div class="education-item">
+                    <h3>Diploma in Information Technology (Help desk)</h3>
+                    <p>IIE Rosebank College | 2020 – 2022</p>
+                </div>
+                
+                <div class="education-item">
+                    <h3>National Certificate (NG) in Educare</h3>
+                    <p>Westcol Tvet College | 2018–2020</p>
+                </div>
+                
+                <div class="education-item">
+                    <h3>National Senior Certificate</h3>
+                    <p>Sefoloko Sec School | 2014–2018</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>kabelosekole@gmail.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>(072)-1100-739</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>6937 Amos Mlangeni Str, Mohlakeng</p>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="http://github.com/Sekolekabelo" class="social-link" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="http://linkedin.com/in/kabelo-sekole" class="social-link" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Kabelo Sekole. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple typing effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const texts = [
+                "IT Professional & Software Developer",
+                "System Configuration Expert",
+                "Cloud Technologies Specialist",
+                "IT Support Professional"
+            ];
+            let textIndex = 0;
+            let charIndex = 0;
+            const typingElement = document.querySelector('.typing-text span');
+            let isDeleting = false;
+            
+            function type() {
+                const currentText = texts[textIndex];
+                
+                if (isDeleting) {
+                    typingElement.textContent = currentText.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingElement.textContent = currentText.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+                
+                if (!isDeleting && charIndex === currentText.length) {
+                    isDeleting = true;
+                    setTimeout(type, 2000);
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    textIndex = (textIndex + 1) % texts.length;
+                    setTimeout(type, 500);
+                } else {
+                    setTimeout(type, isDeleting ? 50 : 100);
+                }
+            }
+            
+            // Start typing effect
+            setTimeout(type, 1000);
+        });
+    </script>
+</body>
+</html>
